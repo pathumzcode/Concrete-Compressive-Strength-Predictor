@@ -13,15 +13,8 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <!-- ⚡ Apply saved theme instantly before first paint — prevents white flash -->
-  <script>
-    (function () {
-      var t = localStorage.getItem('cs_theme');
-      if (t === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-  </script>
+  <!-- Apply saved theme before first paint — prevents white flash -->
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
 </head>
 
 <body>

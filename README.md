@@ -131,6 +131,20 @@ python app\app.py
 
 Open `http://127.0.0.1:5000` in your browser.
 
+Debug mode stays off unless `FLASK_DEBUG=1` is set.
+
+`models/trained/random_forest.pkl` is checked against `MODEL_SHA256` in `app/app.py` before it is loaded. After retraining the model, update `MODEL_SHA256`. A pull request that changes both the model file and the hash should be reviewed carefully.
+
+### Production
+
+```bash
+# Linux
+gunicorn app.app:app
+
+# Windows
+waitress-serve app.app:app
+```
+
 ### Run Tests
 
 ```bash
