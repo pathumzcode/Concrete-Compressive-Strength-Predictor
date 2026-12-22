@@ -1,9 +1,10 @@
+import hashlib
+import io
 import math
 import os
 from pathlib import Path
 
 import joblib
-import pickle
 import numpy as np
 import pandas as pd
 from flask import Flask, render_template, request
@@ -26,14 +27,14 @@ FEATURES = (
 FEATURE_COLUMNS = tuple(feature["name"] for feature in FEATURES)
 
 
+MODEL_SHA256 = "4c43f9a21b14d35b8aeb31b50afab15658a5a425c2db00ca1b6a6d3f14ed7c59"
+
+
 def _load_trained_model():
-    if not MODEL_PATH.exists():
-        raise FileNotFoundError(f"Model file not found at {MODEL_PATH}")
-    try:
-        return joblib.load(MODEL_PATH)
-    except Exception:
-        with open(MODEL_PATH, "rb") as f:
-            return pickle.load(f)
+    data = MODEL_PATH.read_bytes()
+    if hashlib.sha256(data).hexdigest() != MODEL_SHA256:
+        raise RuntimeError("Model file checksum mismatch")
+    return joblib.load(io.BytesIO(data))
 
 
 def create_app(model=None):
