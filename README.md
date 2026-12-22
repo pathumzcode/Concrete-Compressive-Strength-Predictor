@@ -37,6 +37,12 @@ Concrete compressive strength is a critical property in civil engineering. This 
 | Age | days | Curing age |
 | **Concrete CS** | **MPa** | **Target: compressive strength** |
 
+## Web Interface
+
+Enter the concrete mix values and curing age to predict compressive strength.
+
+![Concrete Strength Predictor UI](docs/screenshots/ui.png)
+
 ---
 
 ## Dataset
