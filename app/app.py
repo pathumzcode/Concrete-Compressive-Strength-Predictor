@@ -74,9 +74,10 @@ def create_app(model=None):
                     try:
                         model = _load_trained_model()
                         app.config["MODEL"] = model
-                    except Exception as exc:
+                    except Exception:
+                        app.logger.exception("Model loading failed")
                         for name in FEATURE_COLUMNS:
-                            errors[name] = f"Error loading model: {exc}"
+                            errors[name] = "The model is unavailable. Please try again later."
 
                 if model is not None:
                     inputs = pd.DataFrame(
@@ -85,9 +86,10 @@ def create_app(model=None):
                     )
                     try:
                         prediction = float(model.predict(inputs)[0])
-                    except (ValueError, OverflowError) as exc:
+                    except (ValueError, OverflowError):
+                        app.logger.exception("Prediction failed")
                         for name in FEATURE_COLUMNS:
-                            errors[name] = str(exc)
+                            errors[name] = "Could not calculate a prediction for these values."
                         prediction = None
 
         model_type = "Random Forest Regressor"
