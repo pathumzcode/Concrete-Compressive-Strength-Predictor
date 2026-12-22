@@ -131,6 +131,18 @@ python app\app.py
 
 Open `http://127.0.0.1:5000` in your browser.
 
+Debug mode stays off unless `FLASK_DEBUG=1` is set.
+
+### Production
+
+```bash
+# Linux
+gunicorn app.app:app
+
+# Windows
+waitress-serve app.app:app
+```
+
 ### Run Tests
 
 ```bash

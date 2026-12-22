@@ -1,4 +1,5 @@
 import math
+import os
 from pathlib import Path
 
 import joblib
@@ -113,4 +114,4 @@ app = create_app()
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
