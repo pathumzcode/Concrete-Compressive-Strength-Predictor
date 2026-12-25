@@ -134,4 +134,5 @@ app = create_app()
 
 
 if __name__ == "__main__":
-    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
+    # The built-in server is for local development only. Production uses Gunicorn.
+    app.run(debug=False, host="127.0.0.1", port=int(os.getenv("PORT", "5000")))
