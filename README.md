@@ -141,15 +141,20 @@ Debug mode stays off unless `FLASK_DEBUG=1` is set.
 
 `models/trained/random_forest.pkl` is checked against `MODEL_SHA256` in `app/app.py` before it is loaded. After retraining the model, update `MODEL_SHA256`. A pull request that changes both the model file and the hash should be reviewed carefully.
 
-### Production
+### Deploy to Heroku
+
+The repository includes a Heroku `Procfile`, a supported Python version declaration, and production-only dependencies in `requirements.txt`.
 
 ```bash
-# Linux
-gunicorn app.app:app
-
-# Windows
-waitress-serve app.app:app
+heroku login
+heroku create YOUR-APP-NAME
+git push heroku main
+heroku open
 ```
+
+If your current branch is not `main`, push it with `git push heroku YOUR-BRANCH:main`. Heroku uses Gunicorn in production; keep `FLASK_DEBUG` unset. The model file is checked against `MODEL_SHA256` at load time. When replacing the model, update the hash in `app/app.py` in the same reviewed change.
+
+For local development, install `requirements-dev.txt` and run `python app/app.py`.
 
 ### Run Tests
 
